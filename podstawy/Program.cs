@@ -92,9 +92,9 @@
             //    Console.WriteLine($"Student ma na imie {s.Imie}, ma {s.Wiek} lat, waży {s.Waga} kg " +
             //    $"i jest na {s.Semestr} semestrze studiów");  
             //}
-            Student student = new Student();
-            Pilkarz Pilkarz3 = new Pilkarz();
-            Pilkarz Pilakrz1 = new Pilkarz("Robert", "Lewandowski", 9, "Barcelona", 1988, new DateTime(2022, 7, 19), 20_000_000);
+            //Student student = new Student();
+            //Pilkarz Pilkarz3 = new Pilkarz();
+            //Pilkarz Pilakrz1 = new Pilkarz("Robert", "Lewandowski", 9, "Barcelona", 1988, new DateTime(2022, 7, 19), 20_000_000);
             List<Pilkarz> pilkarze = new List<Pilkarz>
             {
                 new Pilkarz
@@ -138,6 +138,39 @@
                     Wynagrodzenie = 22_000_000
                 }
             };
+
+            Sportowiec Robert = new Sportowiec("Robert", "Lewandowski", 1988, 20_000_000);
+            Sportowiec Lionel = new Sportowiec("Lionel", "Messi", 1987, 41_000_000);
+            Sportowiec Cristiano = new Sportowiec("Cristiano", "Ronaldo", 1985, 31_000_000);
+            Sportowiec Iga = new Sportowiec("Iga", "Świątek", 2001, 10_000_000);
+            List<Sportowiec> sportowcy = new List<Sportowiec>
+            {
+                Robert,
+                Lionel,
+                Cristiano,
+                Iga
+            };
+            //Robert.ImieNazwisko();
+            //Console.WriteLine($"{Robert.PelnaNazwa}");
+            //Sportowiec.WyswietlLiczbeSportowców();
+            //Console.WriteLine($"Sportowiec ma na imie {Robert.Imie} i na nazwisko {Robert.Nazwisko}");
+            //Lionel.ImieNazwisko();
+            //double wiekRoberta = Robert.ObliczWiek();
+            //Console.WriteLine($"Wiek Roberta: {wiekRoberta} lat");
+            List<Sportowiec> SportowcyBezPowtorzen = new List<Sportowiec>();
+            foreach (Sportowiec sportowiec in sportowcy)
+            {
+                foreach (Pilkarz pilkarz in pilkarze)
+                {
+                    if (sportowiec.Imie == pilkarz.Imie && sportowiec.Nazwisko == pilkarz.Nazwisko)
+                    {
+                        Console.WriteLine($"Sportowiec {sportowiec.PelnaNazwa} jest również piłkarzem w klubie {pilkarz.Klub}.");
+                        SportowcyBezPowtorzen.Add(sportowiec);
+                    }
+                }
+            }
+            Console.WriteLine($"Powtórzyło się {SportowcyBezPowtorzen.Count} sportowców, " +
+                $"z łącznej liczby {sportowcy.Count} sportowców i {pilkarze.Count} piłkarzy.");
         }
     }
 }

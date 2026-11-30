@@ -6,7 +6,7 @@ namespace podstawy
 {
     public class Pilkarz
     {
-        private string imie;
+        private string imie; //propfull => pole prywatne + właściwość publiczna, pełen zapis get i set
 
         public string Imie
         {
@@ -14,14 +14,14 @@ namespace podstawy
             set { imie = value; }
         }
 
-        public string Nazwisko { get; set; }
+        public string Nazwisko { get; set; } // prop właściwość publiczna, skrócony zapis get i set
         public int Numer_Zawodnika { get; set; }
         public string Klub { get; set; }
         public int Rok_Urodzenia { get; set; }
         public DateTime Data_Ostatniego_Transferu { get; set; }
         public double Wynagrodzenie { get; set; }
 
-        public Pilkarz()
+        public Pilkarz() //ctor => konstruktor domyślny
         {
             
         }
